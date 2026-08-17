@@ -12,9 +12,7 @@ Eine **physikalische Adresse** ist die MAC-Adresse der Netzwerkkarte, z. B. `A4-
 
 Mit `arp` kann man die ARP-Tabelle anschauen. Dort sieht man, welche IP-Adresse zu welcher MAC-Adresse gehört.
 
-Beispiel:
-
-`arp -a`
+Beispiel: `arp -a`
 
 ---
 
@@ -26,9 +24,7 @@ Man findet ihn unter:
 
 **Einstellungen → System → Info → Diesen PC umbenennen**
 
-Mit folgendem Befehl kann man den Hostnamen anzeigen:
-
-`hostname`
+Mit `hostname` kann man den aktuellen Hostnamen anzeigen.
 
 ---
 
@@ -54,9 +50,7 @@ Die drei privaten Bereiche sind:
 
 Der Defaultrouter wird bei den Einstellungen der Netzwerkkarte als **Standardgateway** eingetragen.
 
-Beispiel:
-
-`192.168.1.1`
+Beispiel: `192.168.1.1`
 
 ---
 
@@ -95,15 +89,13 @@ Danach fordert man eine neue Adresse an:
 
 ## 10. Welche Geräte benötigen eine statische Einstellung der Netzwerkparameter?
 
-Zum Beispiel:
+Geräte, die immer unter der gleichen IP-Adresse erreichbar sein sollten, zum Beispiel:
 
 - Server
 - Drucker
 - Router
 - Firewalls
 - NAS-Systeme
-
-Diese Geräte sollten immer unter der gleichen IP-Adresse erreichbar sein.
 
 ---
 
@@ -130,9 +122,7 @@ Beispiel bei `192.168.1.0/24`:
 
 ## 13. Muss der DNS-Server im selben Netz sein wie der PC?
 
-Nein. Der DNS-Server kann sich auch in einem anderen Netzwerk oder im Internet befinden.
-
-Er muss für den PC einfach erreichbar sein.
+Nein. Der DNS-Server kann sich auch in einem anderen Netzwerk oder im Internet befinden. Er muss für den PC einfach erreichbar sein.
 
 ---
 
@@ -140,11 +130,9 @@ Er muss für den PC einfach erreichbar sein.
 
 Mit einem UNC-Pfad kann man auf freigegebene Dateien und Ordner im Netzwerk zugreifen.
 
-Beispiel:
+Beispiele:
 
 `\\Servername\Freigabe`
-
-oder
 
 `\\192.168.1.10\Daten`
 
@@ -176,82 +164,52 @@ Man könnte einen Router verwenden oder die IP-Einstellungen so anpassen, dass a
 
 ## 17. IP-Adresse 10.0.0.9 / Subnetzmaske 255.0.0.0
 
-### Dezimal
+**Dezimal:**
 
-IP-Adresse:
+- IP-Adresse: `10 | 0.0.9`
+- Subnetzmaske: `255.0.0.0`
 
-`10 | 0.0.9`
+**Binär:**
 
-Subnetzmaske:
+- IP-Adresse: `00001010 | 00000000.00000000.00001001`
+- Subnetzmaske: `11111111.00000000.00000000.00000000`
 
-`255.0.0.0`
-
-### Binär
-
-IP-Adresse:
-
-`00001010 | 00000000.00000000.00001001`
-
-Subnetzmaske:
-
-`11111111.00000000.00000000.00000000`
-
-- Netz-ID: `10`
-- Host-ID: `0.0.9`
+**Netz-ID:** `10`  
+**Host-ID:** `0.0.9`
 
 ---
 
 ## 18. IP-Adresse 172.16.20.161 / Subnetzmaske 255.255.0.0
 
-### Dezimal
+**Dezimal:**
 
-IP-Adresse:
+- IP-Adresse: `172.16 | 20.161`
+- Subnetzmaske: `255.255.0.0`
 
-`172.16 | 20.161`
+**Binär:**
 
-Subnetzmaske:
+- IP-Adresse: `10101100.00010000 | 00010100.10100001`
+- Subnetzmaske: `11111111.11111111.00000000.00000000`
 
-`255.255.0.0`
-
-### Binär
-
-IP-Adresse:
-
-`10101100.00010000 | 00010100.10100001`
-
-Subnetzmaske:
-
-`11111111.11111111.00000000.00000000`
-
-- Netz-ID: `172.16`
-- Host-ID: `20.161`
+**Netz-ID:** `172.16`  
+**Host-ID:** `20.161`
 
 ---
 
 ## 19. IP-Adresse 192.168.5.33 / Subnetzmaske 255.255.255.0
 
-### Dezimal
+**Dezimal:**
 
-IP-Adresse:
+- IP-Adresse: `192.168.5 | 33`
+- Subnetzmaske: `255.255.255.0`
 
-`192.168.5 | 33`
+**Binär:**
 
-Subnetzmaske:
+- IP-Adresse: `11000000.10101000.00000101 | 00100001`
+- Subnetzmaske: `11111111.11111111.11111111.00000000`
 
-`255.255.255.0`
-
-### Binär
-
-IP-Adresse:
-
-`11000000.10101000.00000101 | 00100001`
-
-Subnetzmaske:
-
-`11111111.11111111.11111111.00000000`
-
-- Netz-ID: `192.168.5`
-- Host-ID: `33`
+**Netz-ID:** `192.168.5`  
+**Host-ID:** `33`
 
 ---
 
@@ -259,7 +217,7 @@ Subnetzmaske:
 
 `255.255.255.0` entspricht `/24`.
 
-Es bleiben 8 Bits für Hosts übrig.
+Es bleiben 8 Bits für Hosts übrig:
 
 `2^8 = 256`
 
@@ -297,10 +255,80 @@ Sie zeigt auf den eigenen Computer und kann zum Testen der Netzwerkfunktionen ve
 ## 23. Mögliches Resultat von `ipconfig /all` bei PC1
 
 - Host Name: `PC1`
-- Ethernet adapter Local Area Connection - Description: `Intel(R) Ethernet Connection`
+- Description: `Intel(R) Ethernet Connection`
 - Physical Address: `A4-B1-C1-12-34-56`
 - DHCP Enabled: `No`
 - IP Address: `168.0.0.1`
 - Subnet Mask: `255.255.255.0`
 - Default Gateway: `168.0.0.254`
 - DNS Server: `168.0.0.254`
+
+
+# Aufgabe 2 – Netzwerkkartenverkehr abschätzen
+
+## 1. Datendurchsatz für einen PC der Gruppe A
+
+Es kommunizieren insgesamt **12 PCs** mit dem Server SRV2.
+
+Rechnung:
+
+`1000 Mbit/s ÷ 12 = 83.33 Mbit/s`
+
+**Ergebnis: ca. 83.33 Mbit/s pro PC**
+
+---
+
+## 2. Datendurchsatz für einen PC der Gruppe A
+
+Es kommunizieren insgesamt **22 PCs** mit dem Server SRV2.
+
+Rechnung:
+
+`1000 Mbit/s ÷ 22 = 45.45 Mbit/s`
+
+**Ergebnis: ca. 45.45 Mbit/s pro PC**
+
+---
+
+## 3. Datendurchsatz für einen PC der Gruppe E
+
+In der Gruppe E befinden sich **20 PCs**. Die Verbindung der PCs zum Switch ist auf **100 Mbit/s** begrenzt.
+
+**Ergebnis: max. 100 Mbit/s pro PC**
+
+---
+
+## 4. Datendurchsatz für die PCs der Gruppe E
+
+Von den 20 PCs der Gruppe E senden **19 PCs an SRV2** und **1 PC an SRV1**.
+
+Die PCs sind jeweils mit **100 Mbit/s** am Switch angeschlossen. Die weiteren Verbindungen zu SRV1 und SRV2 haben **1000 Mbit/s**.
+
+Da 19 PCs gleichzeitig zu SRV2 senden:
+
+`1000 Mbit/s ÷ 19 = 52.63 Mbit/s`
+
+**Ergebnis:**
+
+- 19 PCs Richtung SRV2: **ca. 52.63 Mbit/s pro PC**
+- 1 PC Richtung SRV1: **100 Mbit/s**
+
+---
+
+## 5. Datendurchsatz für einen PC der Gruppe B
+
+Insgesamt kommunizieren **29 PCs** mit SRV1:
+
+- Gruppe A: 5 PCs
+- Gruppe B: 4 PCs
+- Gruppe E: 20 PCs
+
+Die 20 PCs der Gruppe E können zusammen maximal **1000 Mbit/s** übertragen. Dadurch ist die Verbindung zwischen Switch-5 und Switch-2 ausgelastet.
+
+Die Daten von Gruppe E müssen zusammen mit Gruppe A und B über die **1000-Mbit/s-Verbindung zu SRV1**.
+
+Bei gleichmässiger Aufteilung:
+
+`1000 Mbit/s ÷ 29 = 34.48 Mbit/s`
+
+**Ergebnis: ca. 34.48 Mbit/s pro PC der Gruppe B**
